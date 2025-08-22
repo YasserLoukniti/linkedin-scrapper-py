@@ -1,0 +1,12 @@
+# Docker Compose configuration for LinkedIn Scraper API
+
+services:
+  linkedin-scraper-api:
+    build: .
+    ports:
+      - "8100:8100"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+    restart: unless-stopped
